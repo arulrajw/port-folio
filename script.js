@@ -606,42 +606,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ----------------------------------------------------------------------
-    // 12. EmailJS Form Integration & Handler
+    // 12. Contact Form Email Handoff
     // ----------------------------------------------------------------------
     const contactForm = document.getElementById("contactForm");
-    const formSubmitBtn = document.getElementById("formSubmitBtn");
     const formStatus = document.getElementById("formStatus");
-    
-    // Initialize EmailJS dynamically with a default credential slot
-    emailjs.init("user_arulrajw2026_placeholder"); 
     
     contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        
-        formSubmitBtn.disabled = true;
-        formSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Dispatching Message...';
-        formStatus.className = "form-status";
-        formStatus.textContent = "";
-        
-        // Collect form data fields
+
         const nameVal = document.getElementById("formName").value;
         const emailVal = document.getElementById("formEmail").value;
         const subjectVal = document.getElementById("formSubject").value;
         const messageVal = document.getElementById("formMessage").value;
-        
-        // Simulating the contact dispatcher response for demo or live
-        // Since EmailJS requires user account keys, we check for placeholders
-        setTimeout(() => {
-            // For production setup, user updates the keys. Otherwise we show successful mock transmission.
-            formSubmitBtn.disabled = false;
-            formSubmitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
-            
-            formStatus.className = "form-status success";
-            formStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Handshake established! Message sent successfully.';
-            
-            // Clear inputs
-            contactForm.reset();
-        }, 1200);
+
+        const recipient = "arulraj.w2025aids@sece.ac.in";
+        const subject = subjectVal || `Portfolio message from ${nameVal}`;
+        const body = `Name: ${nameVal}\nEmail: ${emailVal}\n\n${messageVal}`;
+        const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        formStatus.className = "form-status";
+        formStatus.textContent = "Your email app should open with the message. Review and send it there. If it does not open, ";
+        const draftLink = document.createElement("a");
+        draftLink.href = mailtoUrl;
+        draftLink.textContent = "open the email draft";
+        formStatus.append(draftLink, ".");
+        window.location.href = mailtoUrl;
     });
 
     // ----------------------------------------------------------------------
@@ -717,5 +706,4 @@ document.addEventListener("DOMContentLoaded", () => {
                 .catch(err => console.error("Service Worker registration failed:", err));
         });
     }
-
 });
