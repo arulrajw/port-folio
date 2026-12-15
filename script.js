@@ -606,31 +606,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ----------------------------------------------------------------------
-    // 12. Contact Form Email Handoff
+    // 12. Contact Form Email Submission
     // ----------------------------------------------------------------------
     const contactForm = document.getElementById("contactForm");
+    const formSubmitBtn = document.getElementById("formSubmitBtn");
     const formStatus = document.getElementById("formStatus");
     
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const nameVal = document.getElementById("formName").value;
-        const emailVal = document.getElementById("formEmail").value;
-        const subjectVal = document.getElementById("formSubject").value;
-        const messageVal = document.getElementById("formMessage").value;
-
-        const recipient = "arulraj.w2025aids@sece.ac.in";
-        const subject = subjectVal || `Portfolio message from ${nameVal}`;
-        const body = `Name: ${nameVal}\nEmail: ${emailVal}\n\n${messageVal}`;
-        const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
         formStatus.className = "form-status";
-        formStatus.textContent = "Your email app should open with the message. Review and send it there. If it does not open, ";
-        const draftLink = document.createElement("a");
-        draftLink.href = mailtoUrl;
-        draftLink.textContent = "open the email draft";
-        formStatus.append(draftLink, ".");
-        window.location.href = mailtoUrl;
+        formStatus.textContent = "";
+        formSubmitBtn.disabled = true;
+        formSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+        try {
+            const response = await fetch("/api/send-email", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: document.getElementById("formName").value,
+                    email: document.getElementById("formEmail").value,
+                    subject: document.getElementById("formSubject").value,
+                    message: document.getElementById("formMessage").value
+                })
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+                throw new Error(result.error || "Unable to send your message. Please try again.");
+            }
+
+            formStatus.className = "form-status success";
+            formStatus.textContent = "Message sent successfully. Thank you for reaching out!";
+            contactForm.reset();
+        } catch (error) {
+            console.error("Contact form submission failed:", error);
+            formStatus.className = "form-status error";
+            formStatus.textContent = error.message || "Unable to send your message. Please try again.";
+        } finally {
+            formSubmitBtn.disabled = false;
+            formSubmitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+        }
     });
 
     // ----------------------------------------------------------------------
