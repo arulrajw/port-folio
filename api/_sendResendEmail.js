@@ -1,4 +1,4 @@
-const RECIPIENT = "arulraj.w2025aids@sece.ac.in";
+const RECIPIENT = "arul83813@gmail.com";
 const DEFAULT_FROM = "Portfolio Contact <onboarding@resend.dev>";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
