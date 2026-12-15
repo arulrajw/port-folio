@@ -1,4 +1,4 @@
-const DEFAULT_RECIPIENT = "arul83813@gmail.com";
+const RECIPIENT = "arulraj.w2025aids@sece.ac.in";
 const DEFAULT_FROM = "Portfolio Contact <onboarding@resend.dev>";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -49,7 +49,6 @@ async function sendResendEmail(rawPayload, fetchImpl = fetch) {
     }
 
     const { name, email, subject, message } = validation.data;
-    const recipient = process.env.CONTACT_TO_EMAIL || DEFAULT_RECIPIENT;
     const fromAddress = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM;
 
     const htmlBody = `
@@ -75,7 +74,7 @@ async function sendResendEmail(rawPayload, fetchImpl = fetch) {
             },
             body: JSON.stringify({
                 from: fromAddress,
-                to: [recipient],
+                to: [RECIPIENT],
                 reply_to: email,
                 subject: `[Portfolio] ${subject}`,
                 html: htmlBody,
