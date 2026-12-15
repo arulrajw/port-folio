@@ -294,7 +294,7 @@
         ],
         contact: {
             desc: "Feel free to reach out for hackathon collaborations, internship opportunities, code development, or project consultations. I reply promptly.",
-            email: "arulraj.w2025aids@sece.ac.in",
+            email: "arul83813@gmail.com",
             phone: "+91 63847 42246",
             location: "Coimbatore, Tamil Nadu, India",
             github: "https://github.com/arulrajw2025aids-ui",
